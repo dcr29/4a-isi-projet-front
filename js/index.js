@@ -25,11 +25,22 @@ async function loadProducts()
                 <p>${product.price} €</p>
                 `;
 
+                const button = document.createElement("button");
+                button.textContent = "Ajouter au panier";
+
                 if(!product.is_available || product.stock === 0)
                 {
                     card.classList.add("unavailable");
+                    button.disabled = true;
                 }
 
+                button.addEventListener("click", function()
+                {
+                    addProductToCart(product.id);
+                    document.getElementById("cart-message").textContent = product.name + " a été ajouté au panier";
+                });
+
+                card.appendChild(button);
                 container.appendChild(card);
             }
         }

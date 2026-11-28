@@ -1,0 +1,37 @@
+// Lire le panier rangé dans le navigateur
+function getCart()
+{
+    const cartText = localStorage.getItem("cart");
+
+    if(cartText === null)
+    {
+        return { products: [], menus: [] };
+    }
+
+    return JSON.parse(cartText);
+}
+
+// Ranger le panier dans le navigateur
+function saveCart(cart)
+{
+    localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+// Ajouter un produit au panier
+function addProductToCart(productId)
+{
+    const cart = getCart();
+
+    for(const item of cart.products)
+    {
+        if(item.product_id === productId)
+        {
+            item.quantity = item.quantity + 1;
+            saveCart(cart);
+            return;
+        }
+    }
+
+    cart.products.push({ product_id: productId, quantity: 1 });
+    saveCart(cart);
+}
