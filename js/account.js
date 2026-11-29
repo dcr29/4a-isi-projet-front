@@ -1,3 +1,5 @@
+requireLogin();
+
 async function loadUser()
 {
     const info = document.getElementById("user-info");
@@ -6,9 +8,14 @@ async function loadUser()
         headers: { "Authorization": "Bearer " + localStorage.getItem("token") }
     });
 
+    if(response.status === 401)
+    {
+        handleExpiredSession();
+        return;
+    }
     if(response.status !== 200)
     {
-        info.textContent = "Impossible de charger ton compte, reconnecte-toi";
+        info.textContent = "Impossible de charger ton compte";
         return;
     }
 
@@ -64,7 +71,7 @@ passwordForm.addEventListener("submit", async function(event)
     }
     else if(response.status === 401)
     {
-        message.textContent = "Ta session a expiré, reconnecte-toi";
+        handleExpiredSession();
     }
     else
     {
