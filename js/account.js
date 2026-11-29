@@ -4,7 +4,7 @@ async function loadUser()
 {
     const info = document.getElementById("user-info");
 
-    const response = await fetch("http://localhost:8000/users/me", {
+    const response = await fetch(API_URL + "/users/me", {
         headers: { "Authorization": "Bearer " + localStorage.getItem("token") }
     });
 
@@ -51,7 +51,7 @@ passwordForm.addEventListener("submit", async function(event)
         return;
     }
 
-    const response = await fetch("http://localhost:8000/users/password", {
+    const response = await fetch(API_URL + "/users/password", {
         method: "PATCH",
         headers: {
             "Content-Type": "application/json",

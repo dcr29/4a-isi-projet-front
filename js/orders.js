@@ -4,7 +4,7 @@ async function loadOrders()
 {
     const container = document.getElementById("orders-list");
 
-    const response = await fetch("http://localhost:8000/orders", {
+    const response = await fetch(API_URL + "/orders", {
         headers: { "Authorization": "Bearer " + localStorage.getItem("token") }
     });
 

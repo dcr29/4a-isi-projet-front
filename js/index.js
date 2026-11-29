@@ -1,9 +1,9 @@
 async function loadProducts()
 {
-    const responseCategories = await fetch("http://localhost:8000/categories");
+    const responseCategories = await fetch(API_URL + "/categories");
     const categories = await responseCategories.json();
 
-    const responseProducts = await fetch("http://localhost:8000/products");
+    const responseProducts = await fetch(API_URL + "/products");
     const products = await responseProducts.json();
 
     const container = document.getElementById("products");
@@ -57,7 +57,7 @@ async function loadProducts()
 
 async function loadMenus()
 {
-    const response = await fetch("http://localhost:8000/menus");
+    const response = await fetch(API_URL + "/menus");
     const menus = await response.json();
 
     const container = document.getElementById("menus");

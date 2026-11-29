@@ -4,7 +4,7 @@ async function loadCart()
 {
     const cart = getCart();
 
-    const response = await fetch("http://localhost:8000/products");
+    const response = await fetch(API_URL + "/products");
     const products = await response.json();
 
     const container = document.getElementById("cart-items");
@@ -25,7 +25,7 @@ async function loadCart()
         }
     }
 
-    const responseMenus = await fetch("http://localhost:8000/menus");
+    const responseMenus = await fetch(API_URL + "/menus");
     const menus = await responseMenus.json();
 
     for(const item of cart.menus)
@@ -71,7 +71,7 @@ orderForm.addEventListener("submit", async function(event)
 
     const pickupDate = document.getElementById("pickup-date").value;
 
-    const response = await fetch("http://localhost:8000/orders", {
+    const response = await fetch(API_URL + "/orders", {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
