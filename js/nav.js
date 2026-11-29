@@ -30,3 +30,18 @@ function updateNav()
 }
 
 updateNav();
+
+function requireLogin()
+{
+    if(localStorage.getItem("token") === null)
+    {
+        window.location.href = "auth.html";
+    }
+}
+
+function handleExpiredSession()
+{
+    localStorage.removeItem("token");
+    localStorage.removeItem("cart");
+    window.location.href = "auth.html";
+}

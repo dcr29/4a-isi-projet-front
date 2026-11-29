@@ -1,3 +1,5 @@
+requireLogin();
+
 async function loadCart()
 {
     const cart = getCart();
@@ -96,7 +98,7 @@ orderForm.addEventListener("submit", async function(event)
     }
     else if(response.status === 401)
     {
-        message.textContent = "Ta session a expiré, reconnecte-toi";
+        handleExpiredSession();
     }
     else if(response.status === 403)
     {

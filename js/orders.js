@@ -1,3 +1,5 @@
+requireLogin();
+
 async function loadOrders()
 {
     const container = document.getElementById("orders-list");
@@ -6,9 +8,14 @@ async function loadOrders()
         headers: { "Authorization": "Bearer " + localStorage.getItem("token") }
     });
 
+    if(response.status === 401)
+    {
+        handleExpiredSession();
+        return;
+    }
     if(response.status !== 200)
     {
-        container.textContent = "Impossible de charger tes commandes, reconnecte-toi";
+        container.textContent = "Impossible de charger tes commandes";
         return;
     }
 
