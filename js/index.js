@@ -19,6 +19,8 @@ async function loadProducts()
             if(product.category_id == category.id)
             {
                 const card = document.createElement("div");
+                card.classList.add("card");
+                
                 card.innerHTML =
                 `<h4>${product.name}</h4>
                 <p>${product.description}</p>
@@ -65,6 +67,7 @@ async function loadMenus()
     for(const menu of menus)
     {
         const card = document.createElement("div");
+        card.classList.add("card");
 
         card.innerHTML =
         `<h3>${menu.name}</h3>

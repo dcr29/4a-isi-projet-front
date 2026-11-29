@@ -37,6 +37,7 @@ async function loadOrders()
     for(const order of orders)
     {
         const card = document.createElement("div");
+        card.classList.add("card");
 
         const title = document.createElement("h3");
         title.textContent = "Commande n°" + order.id + " - retrait le " + order.pickup_date;
