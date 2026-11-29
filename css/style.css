@@ -1,3 +1,90 @@
+@import url("https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&display=swap");
+
+body {
+    font-family: "Familjen Grotesk", sans-serif;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #EFE1B5;
+    color: #222;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background-color: #ADA4D4;
+    padding: 12px 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+nav a {
+    color: #222;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #0000CC;
+}
+
+.card {
+    background-color: #ADA4D4;
+    border: 2px solid #003865;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.card h3,
+.card h4 {
+    margin-top: 0;
+    color: #003865;
+}
+
+button {
+    background-color: #003865;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #0000CC;
+}
+
+button:disabled {
+    background-color: gray;
+    cursor: not-allowed;
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+input {
+    padding: 8px;
+    border: 2px solid #003865;
+    border-radius: 6px;
+    font-family: inherit;
+}
+
+form button {
+    margin-top: 15px;
+}
+
+.message {
+    font-weight: bold;
+    color: #003865;
+}
+
 .unavailable {
     opacity: 0.4;
 }
