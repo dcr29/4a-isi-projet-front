@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Pol-eat-heck - Mon compte</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <nav>
+    <a href="index.html">Catalogue</a>
+    <a href="cart.html" class="connected">Panier</a>
+    <a href="orders.html" class="connected">Mes commandes</a>
+    <a href="account.html" class="connected">Mon compte</a>
+    <a href="auth.html" class="visitor">Connexion / Inscription</a>
+    <button type="button" id="logout-button" class="connected">Déconnexion</button>
+  </nav>
+
+  <h1>Mon compte</h1>
+
+  <p id="user-info"></p>
+
+  <h2>Changer mon mot de passe</h2>
+
+  <form id="password-form">
+
+    <label for="old-password">Mot de passe actuel</label>
+    <input type="password" id="old-password" required>
+
+    <label for="new-password">Nouveau mot de passe</label>
+    <input type="password" id="new-password" required>
+
+    <label for="confirm-password">Confirmer le nouveau mot de passe</label>
+    <input type="password" id="confirm-password" required>
+
+    <button type="submit">Changer mon mot de passe</button>
+
+  </form>
+
+  <p id="password-message"></p>
+
+  <script src="js/nav.js"></script>
+  <script src="js/account.js"></script>
+
+</body>
+</html>
