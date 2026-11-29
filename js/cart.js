@@ -86,9 +86,8 @@ orderForm.addEventListener("submit", async function(event)
     if(response.status === 201)
     {
         localStorage.removeItem("cart");
-        document.getElementById("cart-items").textContent = "Ton panier est vide";
-        document.getElementById("cart-total").textContent = "";
-        message.textContent = "Commande validée ! Tu pourras la retirer le " + pickupDate;
+        window.location.href = "orders.html";
+
     }
     else if(response.status === 400 || response.status === 404)
     {
