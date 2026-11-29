@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Pol-eat-heck - Panier</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <nav>
+    <a href="index.html">Catalogue</a>
+    <a href="cart.html" class="connected">Panier</a>
+    <a href="auth.html" class="visitor">Connexion / Inscription</a>
+    <button type="button" id="logout-button" class="connected">Déconnexion</button>
+  </nav>
+
+  <h1>Mon panier</h1>
+
+  <div id="cart-items"></div>
+  <p id="cart-total"></p>
+
+  <form id="order-form">
+    
+    <label for="pickup-date">Date de retrait</label>
+    <input type="date" id="pickup-date" required>
+
+    <button type="submit">Valider la commande</button>
+  
+  </form>
+
+  <p id="order-message"></p>
+
+  <script src="js/nav.js"></script>
+  <script src="js/cart-storage.js"></script>
+  <script src="js/cart.js"></script>
+
+</body>
+</html>

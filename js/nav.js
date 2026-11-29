@@ -24,6 +24,7 @@ function updateNav()
     logoutButton.addEventListener("click", function()
     {
         localStorage.removeItem("token");
+        localStorage.removeItem("cart");
         window.location.href = "index.html";
     });
 }
