@@ -50,3 +50,61 @@ async function loadCart()
 }
 
 loadCart();
+
+const orderForm = document.getElementById("order-form");
+
+orderForm.addEventListener("submit", async function(event)
+{
+    event.preventDefault();
+
+    const message = document.getElementById("order-message");
+    const cart = getCart();
+
+ 
+    if(cart.products.length === 0 && cart.menus.length === 0)
+    {
+        message.textContent = "Ton panier est vide";
+        return;
+    }
+
+    const pickupDate = document.getElementById("pickup-date").value;
+
+    const response = await fetch("http://localhost:8000/orders", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + localStorage.getItem("token")
+        },
+        body: JSON.stringify({
+            pickup_date: pickupDate,
+            products: cart.products,
+            menus: cart.menus
+        })
+    });
+
+
+    if(response.status === 201)
+    {
+        localStorage.removeItem("cart");
+        document.getElementById("cart-items").textContent = "Ton panier est vide";
+        document.getElementById("cart-total").textContent = "";
+        message.textContent = "Commande validée ! Tu pourras la retirer le " + pickupDate;
+    }
+    else if(response.status === 400 || response.status === 404)
+    {
+        const data = await response.json();
+        message.textContent = "Commande refusée : " + data.detail;
+    }
+    else if(response.status === 401)
+    {
+        message.textContent = "Ta session a expiré, reconnecte-toi";
+    }
+    else if(response.status === 403)
+    {
+        message.textContent = "Ton compte a été bloqué";
+    }
+    else
+    {
+        message.textContent = "Une erreur est survenue";
+    }
+});
