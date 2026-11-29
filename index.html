@@ -12,12 +12,15 @@
 
     <nav>
         <a href="index.html">Catalogue</a>
+        <a href="cart.html" class="connected">Panier</a>
         <a href="auth.html" class="visitor">Connexion / Inscription</a>
         <button type="button" id="logout-button" class="connected">Déconnexion</button>
     </nav>
 
     <h1>Catalogue</h1>
-
+    
+    <p id="cart-message"></p>
+    
     <h2>Menus</h2>
     <div id="menus"></div>
     
@@ -25,6 +28,7 @@
     <div id="products"></div>
 
     <script src="js/nav.js"></script>
+    <script src="js/cart-storage.js"></script>
     <script src="js/index.js"></script>
     
 </body>

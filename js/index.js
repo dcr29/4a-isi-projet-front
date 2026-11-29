@@ -36,8 +36,16 @@ async function loadProducts()
 
                 button.addEventListener("click", function()
                 {
-                    addProductToCart(product.id);
-                    document.getElementById("cart-message").textContent = product.name + " a été ajouté au panier";
+                    const message = document.getElementById("cart-message");
+                    if(localStorage.getItem("token") === null)
+                    {
+                        message.innerHTML = 'Connecte-toi pour commander : <a href="auth.html">Connexion / Inscription</a>';
+                    }
+                    else
+                    {
+                        addProductToCart(product.id);
+                        message.textContent = product.name + " a été ajouté au panier";
+                    }
                 });
 
                 card.appendChild(button);
