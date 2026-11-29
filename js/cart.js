@@ -23,7 +23,25 @@ async function loadCart()
         }
     }
 
-    if(cart.products.length === 0)
+    const responseMenus = await fetch("http://localhost:8000/menus");
+    const menus = await responseMenus.json();
+
+    for(const item of cart.menus)
+    {
+        for(const menu of menus)
+        {
+            if(menu.id === item.menu_id)
+            {
+                const line = document.createElement("p");
+                line.textContent = menu.name + " x " + item.quantity + " - " + (menu.price * item.quantity) + " €";
+                container.appendChild(line);
+
+                total = total + menu.price * item.quantity;
+            }
+        }
+    }
+
+    if(cart.products.length === 0 && cart.menus.length === 0)
     {
         container.textContent = "Ton panier est vide";
     }

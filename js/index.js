@@ -72,11 +72,31 @@ async function loadMenus()
         <p>${menu.price} €</p>
         `;
 
+        const button = document.createElement("button");
+        button.textContent = "Ajouter au panier";
+
         if(!menu.is_available || menu.available_stock === 0)
         {
             card.classList.add("unavailable");
+            button.disabled = true;
         }
 
+        button.addEventListener("click", function()
+        {
+            const message = document.getElementById("cart-message");
+
+            if(localStorage.getItem("token") === null)
+            {
+                message.innerHTML = 'Connecte-toi pour commander : <a href="auth.html">Connexion / Inscription</a>';
+            }
+            else
+            {
+                addMenuToCart(menu.id);
+                message.textContent = menu.name + " a été ajouté au panier";
+            }
+        });
+
+        card.appendChild(button);
         container.appendChild(card);
     }
 }

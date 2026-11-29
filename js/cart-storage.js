@@ -35,3 +35,22 @@ function addProductToCart(productId)
     cart.products.push({ product_id: productId, quantity: 1 });
     saveCart(cart);
 }
+
+// Ajouter un menu au panier
+function addMenuToCart(menuId)
+{
+    const cart = getCart();
+
+    for(const item of cart.menus)
+    {
+        if(item.menu_id === menuId)
+        {
+            item.quantity = item.quantity + 1;
+            saveCart(cart);
+            return;
+        }
+    }
+
+    cart.menus.push({ menu_id: menuId, quantity: 1 });
+    saveCart(cart);
+}
