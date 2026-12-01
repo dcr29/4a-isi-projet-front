@@ -92,3 +92,7 @@ form button {
 .remove-button {
     margin-left: 10px;
 }
+
+.upcoming {
+    background-color: #99CCFF;
+}

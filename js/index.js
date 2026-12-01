@@ -1,3 +1,8 @@
+function formatDate(date)
+{
+    return new Date(date).toLocaleDateString("fr-FR");
+}
+
 async function loadProducts()
 {
     const responseCategories = await fetch(API_URL + "/categories");
@@ -16,7 +21,7 @@ async function loadProducts()
 
         for(const product of products)
         {
-            if(product.category_id == category.id)
+            if(product.category_id === category.id)
             {
                 const card = document.createElement("div");
                 card.classList.add("card");
@@ -64,16 +69,50 @@ async function loadMenus()
 
     const container = document.getElementById("menus");
 
+    const today = new Date().toISOString().slice(0, 10);
+
     for(const menu of menus)
     {
+        if(menu.end_date !== null && menu.end_date < today)
+        {
+            continue;
+        }
         const card = document.createElement("div");
         card.classList.add("card");
+
+        if(menu.start_date > today)
+        {
+            card.classList.add("upcoming");
+        }
 
         card.innerHTML =
         `<h3>${menu.name}</h3>
         <p>${menu.description}</p>
         <p>${menu.price} €</p>
         `;
+
+        const period = document.createElement("p");
+
+        if(menu.end_date !== null)
+        {
+            if(menu.start_date === menu.end_date)
+            {
+                period.textContent = "Uniquement le " + formatDate(menu.start_date);
+            }
+            else
+            {
+                period.textContent = "Disponible du " + formatDate(menu.start_date) + " au " + formatDate(menu.end_date);
+            }
+        }
+        else if(menu.start_date > today)
+        {
+            period.textContent = "À partir du " + formatDate(menu.start_date);
+        }
+
+        if(period.textContent !== "")
+        {
+            card.appendChild(period);
+        }
 
         const button = document.createElement("button");
         button.textContent = "Ajouter au panier";
