@@ -91,6 +91,16 @@ async function loadMenus()
         <p>${menu.price} €</p>
         `;
 
+        const composition = document.createElement("ul");
+        for(const item of menu.products)
+        {
+            const line = document.createElement("li");
+            line.textContent = item.quantity + " x " + item.name;
+            composition.appendChild(line);
+        }
+
+        card.appendChild(composition);
+
         const period = document.createElement("p");
 
         if(menu.end_date !== null)
