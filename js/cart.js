@@ -7,7 +7,11 @@ async function loadCart()
     const response = await fetch(API_URL + "/products");
     const products = await response.json();
 
+    const responseMenus = await fetch(API_URL + "/menus");
+    const menus = await responseMenus.json();
+
     const container = document.getElementById("cart-items");
+    container.textContent = "";
     let total = 0;
 
     for(const item of cart.products)
@@ -18,15 +22,23 @@ async function loadCart()
             {
                 const line = document.createElement("p");
                 line.textContent = product.name + " x " + item.quantity + " - " + (product.price * item.quantity) + " €";
+
+                const removeButton = document.createElement("button");
+                removeButton.classList.add("remove-button");
+                removeButton.textContent = "Retirer un";
+                removeButton.addEventListener("click", function()
+                {
+                    removeProductFromCart(product.id);
+                    loadCart();
+                });
+
+                line.appendChild(removeButton);
                 container.appendChild(line);
 
                 total = total + product.price * item.quantity;
             }
         }
     }
-
-    const responseMenus = await fetch(API_URL + "/menus");
-    const menus = await responseMenus.json();
 
     for(const item of cart.menus)
     {
@@ -36,6 +48,17 @@ async function loadCart()
             {
                 const line = document.createElement("p");
                 line.textContent = menu.name + " x " + item.quantity + " - " + (menu.price * item.quantity) + " €";
+
+                const removeButton = document.createElement("button");
+                removeButton.classList.add("remove-button");
+                removeButton.textContent = "Retirer un";
+                removeButton.addEventListener("click", function()
+                {
+                    removeMenuFromCart(menu.id);
+                    loadCart();
+                });
+
+                line.appendChild(removeButton);
                 container.appendChild(line);
 
                 total = total + menu.price * item.quantity;

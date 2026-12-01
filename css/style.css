@@ -88,3 +88,7 @@ form button {
 .unavailable {
     opacity: 0.4;
 }
+
+.remove-button {
+    margin-left: 10px;
+}
